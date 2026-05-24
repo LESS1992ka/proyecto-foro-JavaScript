@@ -1,0 +1,408 @@
+/**
+ * ============================================================
+ * ESTILOS: Contador Interactivo
+ * Curso: Desarrollo de Software Orientado a la Web
+ * Institución: UNIMINUTO - NRC 8192
+ * Fecha: 2026-05-25
+ * 
+ * DESCRIPCIÓN:
+ * Diseño responsivo y moderno para la aplicación del contador
+ * interactivo, con animaciones y efectos visuales.
+ * ============================================================
+ */
+
+/* ============================================================
+   RESET Y ESTILOS GLOBALES
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ============================================================
+   CONTENEDOR PRINCIPAL
+   ============================================================ */
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   ENCABEZADO
+   ============================================================ */
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   TARJETA DE CONTENIDO
+   ============================================================ */
+
+.card {
+    padding: 50px 30px;
+    text-align: center;
+}
+
+/* ============================================================
+   DISPLAY DEL CONTADOR
+   ============================================================ */
+
+.counter-display {
+    margin-bottom: 40px;
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.counter-display:hover {
+    background: #e9ecef;
+    border-color: #667eea;
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.1);
+}
+
+.counter-value {
+    display: block;
+    font-size: 4rem;
+    font-weight: 800;
+    color: #667eea;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.counter-value.animate {
+    animation: countPulse 0.3s ease-out;
+    color: #764ba2;
+}
+
+@keyframes countPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.counter-label {
+    font-size: 0.95rem;
+    color: #6c757d;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   BOTÓN PRINCIPAL
+   ============================================================ */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+}
+
+.btn-text {
+    display: inline;
+}
+
+/* Efecto de ripple en dispositivos pequeños */
+@media (max-width: 480px) {
+    .btn-text {
+        display: none;
+    }
+    
+    .btn-primary {
+        padding: 15px 30px;
+        gap: 0;
+    }
+}
+
+/* ============================================================
+   PIE DE PÁGINA
+   ============================================================ */
+
+footer {
+    background: #f8f9fa;
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid #e9ecef;
+}
+
+footer p {
+    font-size: 0.95rem;
+    color: #495057;
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+footer strong {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.reference {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #dee2e6;
+    font-style: italic;
+}
+
+/* ============================================================
+   MEDIA QUERIES - RESPONSIVIDAD
+   ============================================================ */
+
+/* Tablets */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .counter-value {
+        font-size: 3rem;
+    }
+    
+    .card {
+        padding: 30px 20px;
+    }
+    
+    .counter-display {
+        padding: 25px;
+    }
+}
+
+/* Dispositivos pequeños */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    header {
+        padding: 30px 20px;
+    }
+    
+    header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .card {
+        padding: 20px 15px;
+    }
+    
+    .counter-display {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .counter-value {
+        font-size: 2.5rem;
+    }
+    
+    .counter-label {
+        font-size: 0.85rem;
+    }
+    
+    .btn-primary {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+    
+    footer {
+        padding: 20px 15px;
+    }
+    
+    footer p {
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================================
+   TEMAS OSCUROS (Prefers Dark Mode)
+   ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    
+    .container {
+        background: #0f3460;
+        color: #ecf0f1;
+    }
+    
+    .card {
+        color: #ecf0f1;
+    }
+    
+    .counter-display {
+        background: #1a1a2e;
+        border-color: #16213e;
+    }
+    
+    .counter-display:hover {
+        background: #16213e;
+        border-color: #667eea;
+    }
+    
+    .counter-value {
+        color: #00d4ff;
+    }
+    
+    .counter-label {
+        color: #b0b0b0;
+    }
+    
+    footer {
+        background: #1a1a2e;
+        border-top-color: #16213e;
+    }
+    
+    footer p {
+        color: #b0b0b0;
+    }
+    
+    footer strong {
+        color: #00d4ff;
+    }
+    
+    .reference {
+        border-top-color: #16213e;
+    }
+}
+
+/* ============================================================
+   ACCESIBILIDAD
+   ============================================================ */
+
+/* Focus visible para navegación por teclado */
+.btn-primary:focus-visible {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* Reducir movimiento para usuarios que lo prefieren */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ============================================================
+   FIN DE LOS ESTILOS
+   ============================================================ */
